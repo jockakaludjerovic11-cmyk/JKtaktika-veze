@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taktika veze — Interaktivni kviz (T-1 i T-2)</title>
+  <style>
+    :root {
+      --bg: #0c120e;
+      --panel: #151e18;
+      --card: #1c2720;
+      --border: #2e4236;
+      --accent: #4ade80;
+      --accent-dark: #16a34a;
+      --gold: #facc15;
+      --danger: #f87171;
+      --blue: #60a5fa;
+      --text: #eef5f0;
+      --muted: #9cb0a3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(74, 222, 128, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 222, 128, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--panel);
+      border-bottom: 2px solid var(--border);
+      padding: 14px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tag-unit {
+      font-family: Consolas, "Courier New", monospace;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--accent);
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid var(--accent);
+      padding: 4px 10px;
+      border-radius: 5px;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .header-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 15px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent-dark);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    .btn-gold {
+      background: rgba(250, 204, 21, 0.14);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-blue {
+      background: rgba(96, 165, 250, 0.14);
+      border-color: var(--blue);
+      color: #bfdbfe;
+    }
+
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.14);
+      border-color: var(--danger);
+      color: #fecaca;
+    }
+
+    .wrap {
+      max-width: 1160px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 860px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .row-input {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+      flex: 1;
+      min-width: 180px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 42px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .chip button {
+      border: none;
+      background: transparent;
+      color: var(--danger);
+      padding: 0 4px;
+      font-size: 1rem;
+    }
+
+    .option-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .option-box label.check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .option-box small {
+      display: block;
+      color: var(--muted);
+      margin-top: 4px;
+      padding-left: 24px;
+      font-size: 0.82rem;
+    }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .topic-pill {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.82rem;
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid var(--gold);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .progress-area {
+      flex: 1;
+      min-width: 200px;
+      max-width: 420px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .q-card {
+      background: var(--card);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .q-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .answers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .answers-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ans-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 13px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .ans-letter {
+      font-family: Consolas, "Courier New", monospace;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      min-width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ans-item.is-correct {
+      border-color: var(--accent);
+      background: rgba(74, 222, 128, 0.14);
+    }
+
+    .ans-item.is-correct .ans-letter {
+      background: var(--
